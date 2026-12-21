@@ -1,0 +1,24 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: water-intel-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: waterintel
+      POSTGRES_PASSWORD: waterintel
+      POSTGRES_DB: waterintel
+    ports:
+      - "5432:5432"
+    volumes:
+      - water_intel_pgdata:/var/lib/postgresql/data
+
+  openserp:
+    image: karust/openserp:latest
+    container_name: water-intel-openserp
+    restart: unless-stopped
+    ports:
+      - "7000:7000"
+    command: ["--port", "7000"]
+
+volumes:
+  water_intel_pgdata:

@@ -1,0 +1,674 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Water-Intel — Enterprise Intelligence & Discovery Dashboard</title>
+  
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+  <div class="app-container">
+    
+    <!-- Sidebar Navigation -->
+    <aside class="app-sidebar">
+      <div class="brand-header">
+        <div class="brand-icon">💧</div>
+        <div class="brand-title-wrap">
+          <h1>WATER-INTEL</h1>
+          <div class="brand-subtitle">Supplier Intelligence</div>
+        </div>
+      </div>
+
+      <ul class="nav-menu">
+        <li>
+          <a class="nav-link active" data-tab="dashboard" id="nav-dashboard">
+            <span class="nav-icon">📊</span>
+            <span>Dashboard Stats</span>
+          </a>
+        </li>
+        <li>
+          <a class="nav-link" data-tab="explorer" id="nav-explorer">
+            <span class="nav-icon">🏢</span>
+            <span>Company Explorer</span>
+          </a>
+        </li>
+        <li>
+          <a class="nav-link" data-tab="discovery" id="nav-discovery">
+            <span class="nav-icon">🔍</span>
+            <span>Discovery Engine</span>
+          </a>
+        </li>
+        <li>
+          <a class="nav-link" data-tab="review-queue" id="nav-review-queue">
+            <span class="nav-icon">⚠️</span>
+            <span>Needs Review</span>
+            <span class="nav-badge" id="sidebar-review-badge">0</span>
+          </a>
+        </li>
+        <li>
+          <a class="nav-link" data-tab="export" id="nav-export">
+            <span class="nav-icon">📥</span>
+            <span>Excel Export</span>
+          </a>
+        </li>
+      </ul>
+
+      <div class="sidebar-footer">
+        <div class="source-truth-tag">
+          <div class="status-dot"></div>
+          <div>PostgreSQL / Supabase (Single Source of Truth)</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="app-main">
+      
+      <!-- Top App Header -->
+      <header class="app-header">
+        <div class="page-title-wrap">
+          <h2 id="current-page-title">Executive Dashboard</h2>
+        </div>
+        <div class="header-status-group">
+          <div class="status-pill active" id="db-status-pill">
+            <span class="status-dot"></span>
+            <span>Supabase PostgreSQL</span>
+          </div>
+          <div class="status-pill active" id="places-status-pill">
+            <span>🗺️ Google Places Ready</span>
+          </div>
+          <button class="btn-header-export" id="btn-quick-export">
+            <span>📥 Export .xlsx</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- View Containers -->
+      <div class="view-container">
+
+        <!-- =================================================================
+             1. DASHBOARD STATS VIEW
+             ================================================================= -->
+        <section id="view-dashboard" class="tab-pane active">
+          
+          <!-- Key Metric Cards -->
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-header">
+                <span class="stat-label">Total Companies</span>
+                <span class="stat-icon">🏢</span>
+              </div>
+              <div class="stat-value" id="stat-total-companies">--</div>
+              <div class="stat-footer">Verified supplier directory</div>
+            </div>
+
+            <div class="stat-card stat-warning">
+              <div class="stat-header">
+                <span class="stat-label">Needs Review</span>
+                <span class="stat-icon">⚠️</span>
+              </div>
+              <div class="stat-value" id="stat-needs-review">--</div>
+              <div class="stat-footer">Uncertain classifications or flags</div>
+            </div>
+
+            <div class="stat-card stat-success">
+              <div class="stat-header">
+                <span class="stat-label">Verified Suppliers</span>
+                <span class="stat-icon">✅</span>
+              </div>
+              <div class="stat-value" id="stat-verified-companies">--</div>
+              <div class="stat-footer">Clean classified records</div>
+            </div>
+
+            <div class="stat-card stat-indigo">
+              <div class="stat-header">
+                <span class="stat-label">Contacts Extracted</span>
+                <span class="stat-icon">📞</span>
+              </div>
+              <div class="stat-value" id="stat-total-contacts">--</div>
+              <div class="stat-footer">Direct business emails & phones</div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-header">
+                <span class="stat-label">Detected Products</span>
+                <span class="stat-icon">⚙️</span>
+              </div>
+              <div class="stat-value" id="stat-total-products">--</div>
+              <div class="stat-footer">Across 5 target categories</div>
+            </div>
+
+            <div class="stat-card">
+              <div class="stat-header">
+                <span class="stat-label">Discovery Provenance</span>
+                <span class="stat-icon">📍</span>
+              </div>
+              <div class="stat-value" id="stat-total-provenance">--</div>
+              <div class="stat-footer">Google Places durable evidence</div>
+            </div>
+          </div>
+
+          <!-- Deep Analytics Grid -->
+          <div class="analytics-grid">
+            
+            <!-- Category Distribution -->
+            <div class="analytics-card">
+              <h3><span>📦</span> 5 Core Product Categories</h3>
+              <div class="category-bar-list" id="category-distribution-list">
+                <!-- Dynamically populated -->
+              </div>
+            </div>
+
+            <!-- Classification Distribution -->
+            <div class="analytics-card">
+              <h3><span>🏷️</span> Classification Breakdown</h3>
+              <div class="chips-cloud" id="classification-chips-cloud">
+                <!-- Dynamically populated -->
+              </div>
+            </div>
+
+            <!-- Regional Industrial Hubs -->
+            <div class="analytics-card">
+              <h3><span>📍</span> Industrial Hubs (Cities)</h3>
+              <div class="chips-cloud" id="city-chips-cloud">
+                <!-- Dynamically populated -->
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+
+        <!-- =================================================================
+             2. COMPANY EXPLORER VIEW
+             ================================================================= -->
+        <section id="view-explorer" class="tab-pane">
+          <div class="card-explorer">
+            
+            <!-- Filter Toolbar -->
+            <div class="filter-toolbar">
+              <div class="search-row">
+                <div class="search-input-wrap">
+                  <span class="search-icon-abs">🔍</span>
+                  <input type="text" id="filter-search-input" placeholder="Search company by name, domain, address, or city...">
+                </div>
+              </div>
+
+              <div class="filter-controls-row">
+                <!-- Category Select -->
+                <select id="filter-category-select" class="filter-select">
+                  <option value="">All Categories (5 Core)</option>
+                  <option value="packaged_water">Packaged Drinking Water</option>
+                  <option value="rfc">Automatic RFC Plant</option>
+                  <option value="bopp">BOPP Labelling Machine</option>
+                  <option value="shrink_wrapping">Automatic Shrink Wrapping</option>
+                  <option value="jar">20L Jar Filling Machine</option>
+                </select>
+
+                <!-- Classification Select -->
+                <select id="filter-classification-select" class="filter-select">
+                  <option value="">All Classifications</option>
+                  <option value="manufacturer">Manufacturer</option>
+                  <option value="OEM">OEM</option>
+                  <option value="dealer">Dealer</option>
+                  <option value="distributor">Distributor</option>
+                  <option value="system_integrator">System Integrator</option>
+                  <option value="turnkey_provider">Turnkey Provider</option>
+                  <option value="importer">Importer</option>
+                  <option value="service_provider">Service Provider</option>
+                </select>
+
+                <!-- Review Status Select -->
+                <select id="filter-review-select" class="filter-select">
+                  <option value="">Review Status: All</option>
+                  <option value="true">Needs Review Only</option>
+                  <option value="false">Verified Only</option>
+                </select>
+
+                <!-- City Select -->
+                <select id="filter-city-select" class="filter-select">
+                  <option value="">All Cities</option>
+                </select>
+
+                <!-- Sort By -->
+                <select id="filter-sort-select" class="filter-select">
+                  <option value="id-desc">Newest First (ID Desc)</option>
+                  <option value="id-asc">Oldest First (ID Asc)</option>
+                  <option value="canonical_name-asc">Name (A-Z)</option>
+                  <option value="overall_confidence-desc">Highest Confidence</option>
+                  <option value="last_verified-desc">Recently Verified</option>
+                </select>
+
+                <button class="btn-filter-reset" id="btn-reset-filters">Reset Filters</button>
+              </div>
+            </div>
+
+            <!-- Companies Data Table -->
+            <div class="table-responsive">
+              <table class="data-table" id="companies-table">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Company & Domain</th>
+                    <th>Location</th>
+                    <th>Categories Detected</th>
+                    <th>Classifications</th>
+                    <th>Contacts</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="companies-table-body">
+                  <tr>
+                    <td colspan="8" style="text-align:center; padding: 40px;">
+                      <div class="spinner"></div> Loading companies...
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Pagination Bar -->
+            <div class="pagination-bar">
+              <div id="pagination-info">Showing 0 of 0 companies</div>
+              <div class="page-buttons">
+                <button class="btn-page" id="btn-prev-page" disabled>Previous</button>
+                <span id="pagination-page-indicator" style="align-self: center; font-weight:600; padding:0 8px;">Page 1</span>
+                <button class="btn-page" id="btn-next-page" disabled>Next</button>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+
+        <!-- =================================================================
+             3. DISCOVERY CONTROLS VIEW
+             ================================================================= -->
+        <section id="view-discovery" class="tab-pane">
+          <div class="discovery-layout">
+            
+            <!-- Controls Form -->
+            <div class="panel-card">
+              <h3><span>⚙️</span> Discovery Pipeline Parameters</h3>
+              
+              <div class="form-group">
+                <label class="form-label" for="disc-category">Target Category</label>
+                <select id="disc-category" class="form-control">
+                  <option value="rfc">Automatic RFC Plant (rfc)</option>
+                  <option value="packaged_water">Packaged Drinking Water Plant (packaged_water)</option>
+                  <option value="bopp">BOPP Labelling Machine (bopp)</option>
+                  <option value="shrink_wrapping">Automatic Shrink Wrapping Machine (shrink_wrapping)</option>
+                  <option value="jar">20L Jar Filling Machine (jar)</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="disc-city">Target City / Hub</label>
+                <select id="disc-city" class="form-control">
+                  <option value="Chennai">Chennai</option>
+                  <option value="Coimbatore">Coimbatore</option>
+                  <option value="Madurai">Madurai</option>
+                  <option value="Salem">Salem</option>
+                  <option value="Tiruppur">Tiruppur</option>
+                  <option value="Erode">Erode</option>
+                  <option value="Hosur">Hosur</option>
+                  <option value="Trichy">Trichy</option>
+                  <option value="Vellore">Vellore</option>
+                  <option value="Ambattur">Ambattur</option>
+                  <option value="Guindy">Guindy</option>
+                  <option value="Sriperumbudur">Sriperumbudur</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="disc-max-queries">Max Queries to Execute</label>
+                <input type="number" id="disc-max-queries" class="form-control" value="1" min="1" max="10">
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="disc-max-results">Max Results Per Query</label>
+                <input type="number" id="disc-max-results" class="form-control" value="5" min="1" max="25">
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="disc-provider">Discovery Provider</label>
+                <select id="disc-provider" class="form-control">
+                  <option value="places-only">Google Places Only (Free Entity Discovery)</option>
+                  <option value="both">Both (OpenSERP + Google Places)</option>
+                  <option value="openserp-only">OpenSERP Only (SERP ranking)</option>
+                </select>
+              </div>
+
+              <label class="form-checkbox-row">
+                <input type="checkbox" id="disc-no-crawl" checked>
+                <span>Skip website crawling (Fast Discovery & Provenance Persistence Only)</span>
+              </label>
+
+              <button class="btn-launch-discovery" id="btn-launch-discovery">
+                <span>🚀 Launch Discovery Pipeline</span>
+              </button>
+            </div>
+
+            <!-- Execution Logs & Summary Panel -->
+            <div class="panel-card">
+              <h3><span>🖥️</span> Live Execution Console</h3>
+              
+              <div class="console-box" id="discovery-console">
+                <div class="console-line">[SYSTEM] Ready to launch discovery pipeline.</div>
+                <div class="console-line">[INFO] PostgreSQL/Supabase database connected as single source of truth.</div>
+                <div class="console-line">[INFO] Google Places entity provider active with durable provenance capture.</div>
+              </div>
+
+              <!-- Summary Card (When complete) -->
+              <div id="discovery-summary-box" style="display:none; margin-top:20px;">
+                <h4 style="color:var(--cyan-bright); font-size:14px; margin-bottom:10px;">Pipeline Execution Summary:</h4>
+                <div class="summary-metrics-grid">
+                  <div class="metric-box">
+                    <div class="metric-box-val" id="sum-discovered">0</div>
+                    <div class="metric-box-lbl">Discovered</div>
+                  </div>
+                  <div class="metric-box">
+                    <div class="metric-box-val" id="sum-matched">0</div>
+                    <div class="metric-box-lbl">Matched</div>
+                  </div>
+                  <div class="metric-box">
+                    <div class="metric-box-val" id="sum-created">0</div>
+                    <div class="metric-box-lbl">Created</div>
+                  </div>
+                  <div class="metric-box">
+                    <div class="metric-box-val" id="sum-crawled">0</div>
+                    <div class="metric-box-lbl">Crawled</div>
+                  </div>
+                  <div class="metric-box">
+                    <div class="metric-box-val" id="sum-classifications">0</div>
+                    <div class="metric-box-lbl">Classified</div>
+                  </div>
+                  <div class="metric-box">
+                    <div class="metric-box-val" id="sum-review">0</div>
+                    <div class="metric-box-lbl">In Review</div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+          </div>
+        </section>
+
+
+        <!-- =================================================================
+             4. NEEDS REVIEW QUEUE VIEW
+             ================================================================= -->
+        <section id="view-review-queue" class="tab-pane">
+          
+          <div class="review-header-banner">
+            <div class="review-banner-text">
+              <h3>Human Review & Verification Queue</h3>
+              <p>Companies flagged for uncertain classification scores, conflicting evidence (e.g. manufacturer + dealer), or missing capability data.</p>
+            </div>
+            <div class="stat-value" id="review-banner-count" style="color:#fbbf24;">--</div>
+          </div>
+
+          <!-- Reason Filter Pills -->
+          <div class="review-filters-bar" id="review-reason-pills">
+            <!-- Dynamically populated -->
+          </div>
+
+          <!-- Review Items List -->
+          <div class="review-card-list" id="review-items-container">
+            <div style="text-align:center; padding:40px;">
+              <div class="spinner"></div> Loading review queue...
+            </div>
+          </div>
+
+        </section>
+
+
+        <!-- =================================================================
+             5. EXCEL EXPORT HUB VIEW
+             ================================================================= -->
+        <section id="view-export" class="tab-pane">
+          
+          <div class="export-hero-card">
+            <div class="export-hero-content">
+              <h3>Export Verified Intelligence</h3>
+              <p>Generate a clean, high-fidelity Microsoft Excel (.xlsx) file directly from PostgreSQL. Formatted with professional styling, auto-adjusted column widths, and frozen header rows.</p>
+              
+              <div class="sheets-badge-list">
+                <span class="sheet-badge">📑 1. Companies</span>
+                <span class="sheet-badge">📞 2. Contacts</span>
+                <span class="sheet-badge">⚙️ 3. Products</span>
+                <span class="sheet-badge">🏷️ 4. Classifications</span>
+                <span class="sheet-badge">🔎 5. Evidence / Source URLs</span>
+                <span class="sheet-badge">📍 6. Discovery Provenance</span>
+              </div>
+            </div>
+
+            <div style="text-align: center;">
+              <button class="btn-export-massive" id="btn-export-full">
+                <span>📥 Download Complete Excel (.xlsx)</span>
+              </button>
+              <div style="margin-top:12px; font-size:12px; color:var(--text-muted);">
+                Single source of truth: PostgreSQL Database
+              </div>
+            </div>
+          </div>
+
+          <!-- Filtered Export Card -->
+          <div class="panel-card" style="max-width: 680px;">
+            <h3><span>🎯</span> Filtered Custom Export</h3>
+            <p style="font-size:13px; color:var(--text-muted); margin-bottom:18px;">Optionally restrict the export to a specific category, city, or verification status.</p>
+            
+            <div class="form-group">
+              <label class="form-label" for="export-filter-cat">Filter by Category</label>
+              <select id="export-filter-cat" class="form-control">
+                <option value="">All 5 Categories</option>
+                <option value="packaged_water">Packaged Drinking Water</option>
+                <option value="rfc">Automatic RFC Plant</option>
+                <option value="bopp">BOPP Labelling Machine</option>
+                <option value="shrink_wrapping">Automatic Shrink Wrapping</option>
+                <option value="jar">20L Jar Filling Machine</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="export-filter-city">Filter by City</label>
+              <select id="export-filter-city" class="form-control">
+                <option value="">All Cities</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="export-filter-review">Filter by Review Status</label>
+              <select id="export-filter-review" class="form-control">
+                <option value="">All Companies</option>
+                <option value="true">Needs Review Only</option>
+                <option value="false">Verified Only</option>
+              </select>
+            </div>
+
+            <button class="btn-launch-discovery" id="btn-export-custom" style="background:linear-gradient(135deg, #0284c7, #0ea5e9);">
+              <span>📥 Export Filtered Workbook (.xlsx)</span>
+            </button>
+          </div>
+
+        </section>
+
+      </div>
+    </main>
+
+  </div>
+
+
+  <!-- =====================================================================
+       COMPANY DETAILS SLIDE-OVER DRAWER
+       ===================================================================== -->
+  <div class="drawer-backdrop" id="company-drawer-backdrop">
+    <div class="drawer-panel" id="company-drawer-panel">
+      
+      <div class="drawer-header">
+        <div class="drawer-title-wrap">
+          <h3 id="drawer-company-title">Company Profile</h3>
+          <div id="drawer-company-domain" style="font-family:var(--font-mono); font-size:12px; color:var(--text-muted);"></div>
+        </div>
+        <div style="display:flex; align-items:center; gap:12px;">
+          <button class="btn-resolve" id="btn-drawer-review-action" style="padding:6px 14px; font-size:12px;">Mark Verified</button>
+          <button class="btn-close-drawer" id="btn-close-drawer">&times;</button>
+        </div>
+      </div>
+
+      <!-- Drawer Tabs -->
+      <div class="drawer-tabs">
+        <button class="drawer-tab-btn active" data-drawer-tab="tab-overview">Overview</button>
+        <button class="drawer-tab-btn" data-drawer-tab="tab-provenance">Discovery Provenance</button>
+        <button class="drawer-tab-btn" data-drawer-tab="tab-contacts">Contacts (<span id="drawer-contacts-count">0</span>)</button>
+        <button class="drawer-tab-btn" data-drawer-tab="tab-products">Products & Capabilities</button>
+        <button class="drawer-tab-btn" data-drawer-tab="tab-classifications">Classifications</button>
+        <button class="drawer-tab-btn" data-drawer-tab="tab-evidence">Evidence Audit (<span id="drawer-evidence-count">0</span>)</button>
+        <button class="drawer-tab-btn" data-drawer-tab="tab-matches">Duplicates & Aliases</button>
+      </div>
+
+      <!-- Drawer Body -->
+      <div class="drawer-body">
+        
+        <!-- Tab 1: Overview -->
+        <div id="tab-overview" class="drawer-section active">
+          <div class="detail-grid">
+            <div class="detail-item">
+              <div class="detail-label">Canonical Name</div>
+              <div class="detail-val" id="d-name">--</div>
+            </div>
+            <div class="detail-item">
+              <div class="detail-label">Normalized Name</div>
+              <div class="detail-val" id="d-norm-name">--</div>
+            </div>
+            <div class="detail-item">
+              <div class="detail-label">Website</div>
+              <div class="detail-val" id="d-website">--</div>
+            </div>
+            <div class="detail-item">
+              <div class="detail-label">Location (City / State)</div>
+              <div class="detail-val" id="d-location">--</div>
+            </div>
+            <div class="detail-item">
+              <div class="detail-label">Address</div>
+              <div class="detail-val" id="d-address">--</div>
+            </div>
+            <div class="detail-item">
+              <div class="detail-label">GSTIN</div>
+              <div class="detail-val" id="d-gstin">--</div>
+            </div>
+            <div class="detail-item">
+              <div class="detail-label">Overall Confidence</div>
+              <div class="detail-val" id="d-confidence">--</div>
+            </div>
+            <div class="detail-item">
+              <div class="detail-label">Review Status</div>
+              <div class="detail-val" id="d-review-status">--</div>
+            </div>
+          </div>
+
+          <div style="margin-top:16px;">
+            <div class="detail-label" style="margin-bottom:8px;">Review Queue Reasons & History</div>
+            <div id="d-review-reasons-list" style="display:flex; flex-direction:column; gap:6px;">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab 2: Discovery Provenance -->
+        <div id="tab-provenance" class="drawer-section">
+          <div id="drawer-provenance-content">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <!-- Tab 3: Contacts -->
+        <div id="tab-contacts" class="drawer-section">
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Type</th>
+                  <th>Value</th>
+                  <th>Sub-type</th>
+                  <th>Confidence</th>
+                  <th>Verified At</th>
+                </tr>
+              </thead>
+              <tbody id="drawer-contacts-body"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tab 4: Products -->
+        <div id="tab-products" class="drawer-section">
+          <div id="drawer-products-list" style="display:flex; flex-direction:column; gap:12px;"></div>
+        </div>
+
+        <!-- Tab 5: Classifications -->
+        <div id="tab-classifications" class="drawer-section">
+          <div id="drawer-classifications-list" style="display:flex; flex-direction:column; gap:12px;"></div>
+        </div>
+
+        <!-- Tab 6: Evidence Audit -->
+        <div id="tab-evidence" class="drawer-section">
+          <div id="drawer-evidence-list" style="display:flex; flex-direction:column; gap:12px;"></div>
+        </div>
+
+        <!-- Tab 7: Duplicates & Aliases -->
+        <div id="tab-matches" class="drawer-section">
+          <div style="margin-bottom:20px;">
+            <h4 style="font-size:14px; margin-bottom:8px; color:var(--text-secondary);">Known Aliases</h4>
+            <div id="drawer-aliases-list" class="chips-cloud"></div>
+          </div>
+          <div>
+            <h4 style="font-size:14px; margin-bottom:8px; color:var(--text-secondary);">Entity Resolution & Possible Duplicate Matches</h4>
+            <div id="drawer-matches-list"></div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+
+  <!-- =====================================================================
+       REVIEW RESOLUTION MODAL
+       ===================================================================== -->
+  <div class="modal-overlay" id="review-modal-overlay">
+    <div class="modal-box">
+      <h3 style="font-family:var(--font-display); font-size:18px; margin-bottom:12px;" id="modal-company-title">Review Decision</h3>
+      <p style="font-size:13px; color:var(--text-muted); margin-bottom:16px;">Update human review state for this company in PostgreSQL.</p>
+      
+      <div class="form-group">
+        <label class="form-label" for="modal-review-action">Decision</label>
+        <select id="modal-review-action" class="form-control">
+          <option value="verify">Mark Verified (Clear Review Flag)</option>
+          <option value="flag">Flag for Attention (Keep in Review Queue)</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="modal-review-note">Analyst Note / Reason</label>
+        <textarea id="modal-review-note" class="form-control" rows="3" placeholder="e.g. Verified via manufacturer catalogue and GST registration"></textarea>
+      </div>
+
+      <div style="display:flex; justify-content:flex-end; gap:12px; margin-top:20px;">
+        <button class="btn-filter-reset" id="btn-modal-cancel">Cancel</button>
+        <button class="btn-resolve" id="btn-modal-submit">Save Decision</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
